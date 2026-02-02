@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local tooling
+.netlify/

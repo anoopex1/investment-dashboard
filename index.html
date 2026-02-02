@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-container">
+                <div class="login-card">
+                    <h1><i class="fas fa-chart-line"></i> Investment Dashboard</h1>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userType">Login as</label>
+                            <select id="userType" required>
+                                <option value="admin">Admin</option>
+                                <option value="investor">Investor</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <div id="loginError" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="screen">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1><i class="fas fa-chart-line"></i> Admin Dashboard</h1>
+                    <div class="user-info">
+                        <span id="adminUsername"></span>
+                        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" data-section="overview" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                    <li><a href="#" data-section="strategies" class="nav-link"><i class="fas fa-chess"></i> Strategies</a></li>
+                    <li><a href="#" data-section="profits" class="nav-link"><i class="fas fa-dollar-sign"></i> Daily Profits</a></li>
+                    <li><a href="#" data-section="performance" class="nav-link"><i class="fas fa-chart-bar"></i> Performance</a></li>
+                    <li><a href="#" data-section="investors" class="nav-link"><i class="fas fa-users"></i> Investors</a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <!-- Overview Section -->
+                <section id="overview" class="content-section active">
+                    <h2>Dashboard Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chess"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalStrategies">0</h3>
+                                <p>Total Strategies</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalProfit">$0</h3>
+                                <p>Total Profit</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalInvestors">0</h3>
+                                <p>Total Investors</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="avgReturn">0%</h3>
+                                <p>Average Return</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Strategies Section -->
+                <section id="strategies" class="content-section">
+                    <div class="section-header">
+                        <h2>Strategy Management</h2>
+                        <button id="addStrategyBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Strategy</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="strategiesTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Initial Capital</th>
+                                    <th>Created Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Daily Profits Section -->
+                <section id="profits" class="content-section">
+                    <div class="section-header">
+                        <h2>Daily Profit Management</h2>
+                        <button id="addProfitBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Daily Profit</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="profitsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Strategy</th>
+                                    <th>Investor</th>
+                                    <th>Profit Amount</th>
+                                    <th>Notes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Performance Section -->
+                <section id="performance" class="content-section">
+                    <div class="section-header">
+                        <h2>Strategy Performance</h2>
+                        <div class="filter-controls">
+                            <select id="performanceFilter">
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                            <select id="strategyFilter">
+                                <option value="all">All Strategies</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <div class="performance-stats">
+                        <div class="stat-item">
+                            <label>Period Profit:</label>
+                            <span id="periodProfit">$0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Period Return:</label>
+                            <span id="periodReturn">0%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Investors Section -->
+                <section id="investors" class="content-section">
+                    <div class="section-header">
+                        <h2>Investor Management</h2>
+                        <button id="addInvestorBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Investor</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="investorsTable">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Capital</th>
+                                    <th>Registration Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Investor Dashboard -->
+        <div id="investorDashboard" class="screen">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1><i class="fas fa-chart-line"></i> Investor Dashboard</h1>
+                    <div class="user-info">
+                        <span id="investorUsername"></span>
+                        <button id="investorLogoutBtn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="investor-main">
+                <div class="investor-overview">
+                    <h2>Portfolio Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="investorCapital">$0</h3>
+                                <p>Total Capital</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="investorProfit">$0</h3>
+                                <p>Total Profit</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="investorReturn">0%</h3>
+                                <p>Return Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="investor-performance">
+                    <h2>Performance Chart</h2>
+                    <div class="filter-controls">
+                        <select id="investorTimeFilter">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="investorChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="investor-transactions">
+                    <h2>Transaction History</h2>
+                    <div class="table-container">
+                        <table id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for Strategy -->
+    <div id="strategyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Strategy</h2>
+            <form id="strategyForm">
+                <div class="form-group">
+                    <label for="strategyName">Strategy Name</label>
+                    <input type="text" id="strategyName" required>
+                </div>
+                <div class="form-group">
+                    <label for="strategyDescription">Description</label>
+                    <textarea id="strategyDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="strategyCapital">Initial Capital ($)</label>
+                    <input type="number" id="strategyCapital" min="0" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Strategy</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Daily Profit -->
+    <div id="profitModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Daily Profit</h2>
+            <form id="profitForm">
+                <div class="form-group">
+                    <label for="profitDate">Date</label>
+                    <input type="date" id="profitDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="profitStrategy">Strategy</label>
+                    <select id="profitStrategy" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="profitInvestor">Investor</label>
+                    <select id="profitInvestor" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="profitAmount">Profit Amount ($)</label>
+                    <input type="number" id="profitAmount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="profitNotes">Notes</label>
+                    <textarea id="profitNotes"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Investor -->
+    <div id="investorModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Investor</h2>
+            <form id="investorForm">
+                <div class="form-group">
+                    <label for="investorUsernameInput">Username</label>
+                    <input type="text" id="investorUsernameInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorPasswordInput">Password</label>
+                    <input type="password" id="investorPasswordInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorNameInput">Full Name</label>
+                    <input type="text" id="investorNameInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorEmailInput">Email</label>
+                    <input type="email" id="investorEmailInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorInitialCapitalInput">Initial Capital ($)</label>
+                    <input type="number" id="investorInitialCapitalInput" min="0" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Investor</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
